@@ -169,7 +169,7 @@ public class Tp04 {
             System.out.println("[BCDEIJQS] > ");
             reponse = cl.next().charAt(0);
             // Selon son choix
-            switch(reponse){ 
+            switch(reponse){  
                 // B ou E : appeler ajustePoints()
                 case 'B':
                     break;
