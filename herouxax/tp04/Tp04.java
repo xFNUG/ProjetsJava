@@ -135,141 +135,234 @@ public class Tp04 {
  
     public static void main(String[] args) {
         // TODO (60) : code
-        Outils.Aleatoire.setSeed(9531);
+        //Outils.Aleatoire.setSeed(9531);
         int nombreCases = 9; // Nombre de cases à remplir par partie, maximum 20
-        boolean jeuClassique = false; 
+        boolean jeuClassique = true; 
  
         Scanner cl = new Scanner(System.in);
         // Déclarer un tableau pour les points et l'initialiser avec les points
         // de base inscrits sur la feuille de pointage disponible dans l'énoncé
-        int[] points = {};
+        int[] points = {0,1,3,5,7,9,11,15,20,25,30,35,40,50,60,70,85,100,150,300};
         // Déclarer un tableau de tuiles et l'initialiser en appelant genereTuiles()
         int[] tuileTableau;
         tuileTableau = genereTuiles(jeuClassique);
         // Déclarer et initialiser un tableau de taille nombreCases pour les cases
-        int[] tableauTaille;
-        tableauTaille = new int[nombreCases];
+        int[] tableauCases;
+        tableauCases = new int[nombreCases];
         // Déclarer un tableau pour les scores, sans l'initialiser (sans faire de new)
         int[] score;
         // Déclarer d'autres variables, si nécessaire
-        char reponse;
+        String reponse;
  
         // Répéter
         do{
             // Afficher le menu et lire le choix de l'usager
             System.out.println("Pointages de (B)ase ou (E)xpert. Pointages actuels : ");
-            System.out.println("");
-            System.out.println("Tuiles (C)lassiques ou (D)ifférentes. Tuiles actuelles : ");
+            for(int i = 0; i < points.length; i++){
+                System.out.print(points[i] + ": ");
+            }
             System.out.println();
+            System.out.println("Tuiles (C)lassiques ou (D)ifférentes. Tuiles actuelles : ");
+            for(int i = 0; i < genereTuiles(jeuClassique).length; i++){
+                System.out.print(genereTuiles(jeuClassique)[i]   + ": ");
+            }
             System.out.println();
             System.out.println("(I)nscrire les cases ou (J)ouer une partie. Cases actuelles : ");
+            for(int i = 0; i < tableauCases.length; i++){
+                System.out.print(tableauCases[i] + ": ");
+            }
             System.out.println();
             System.out.println("Calcul du (S)core obtenu");
             System.out.println("(Q)uitter");
-            System.out.println("[BCDEIJQS] > ");
-            reponse = cl.next().charAt(0);
+            System.out.print("[BCDEIJQS] > ");
+            reponse = cl.nextLine().toUpperCase();
             // Selon son choix
             switch(reponse){ 
                 // B ou E : appeler ajustePoints()
-                case 'B':
+                case "B":
+                    ajustePoints(points, true);
                     break;
                 // C ou D : appeler genereTuiles()
-                case 'C':
+                case "C":
+                    genereTuiles(jeuClassique = true);
                     break;
                 // C ou D : appeler genereTuiles()
-                case 'D':
+                case "D":
+                    genereTuiles(jeuClassique = false);
                     break;
                 // B ou E : appeler ajustePoints()
-                case 'E':
+                case "E":
+                    ajustePoints(points, false);
                     break;
                 // I : appeler inscrireCases()
-                case 'I':
+                case "I":
+                    inscrireCases(cl, tableauCases);
                     break;
                 // J : appeler jouerPartie()
-                case 'J':
+                case "J":
+                    jouerPartie(cl, tuileTableau, tableauCases);
                     break;
                 // Q : quitte le programme
-                case 'Q':
+                case "Q":
                     break;
                 // S : Calcul du score
-                case 'S':
-                    break;
-            }
+                case "S":
                     // Appeler determineScores() et récupérer le tableau des scores
+                    determineScores(tableauCases, points);
                     // Appeler somme() pour obtenir le score total
+                    somme(tableauCases);
                     // Appeler maximum() pour avoir la position du score maximal pour une suite
+                    maximum(tableauCases);
                     // Afficher le résultat de la partie
+                    System.out.println("Score total : " + somme(tableauCases));
                     // Mise à jour du score record si le joueur a battu son record précédent
+                    break;
                 // Autre choix : Afficher CHOIX INVALIDE
-        }while(reponse != 'Q');// Tant que le joueur ne choisit pas de quitter
+                default:
+                    System.out.println("CHOIX INVALIDE");
+            }
+        }while(reponse != "Q");// Tant que le joueur ne choisit pas de quitter
         // Afficher le pointage record et saluer le joueur
     }
  
     // TODO (9) : code + documentation(/**)
     public static void ajustePoints(int[] points, boolean base) {
         // Aucun affichage n'est réalisé par cette procédure
+        if(base){
+            points[5] = 9;
+            points[11] = 35;
+            points[16] = 85;
+        } 
+        else{
+            points[5] = 3;
+            points[11] = 20;
+            points[16] = 50;
+        }
         // On modifie seulement les trois cases du tableau des points qui varient
         // selon le type de pointage choisi (voir énoncé).
     }
  
     // TODO (15) : code + documentation(/**)
     public static int[] genereTuiles(boolean classique) {
+        int[] tableau = new int[]{};
         // Aucun affichage n'est réalisé par cette fonction
-        int[] tableauC = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,11,12,13,14,15,16,17,18,19};
-        int[] tableauD = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40};
+        int[] tableauC = {0,1,2,3,4,5,6,7,8,9,10};
+        int[] tableauD = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40};
         // Créer un tableau de taille quarante pour enregistrer les tuiles
         // On initialise le tableau des tuiles selon la distribution désirée
         // Classique : 0, 1 ... 29, 30, 11, 12 ... 18, 19
         // Différent : 1, 2 ... 39, 40
-        return new int[0]; // Retourne un tableau de tuiles
+        if(classique == true){
+            tableau = tableauC;
+        } 
+        else if(classique == false){
+            tableau = tableauD;
+        }
+        return tableau;
     }
  
     // TODO (4) : code + documentation(/**)
     public static void inscrireCases(Scanner cl, int[] cases) {
         // Afficher la question. Utiliser la taille du tableau au lieu d'un chiffre statique
-        // Lire les chiffres de l'usager directement dans cases à l'aide d'une boucle
+        System.out.println("Inscrivez les valeurs des " + cases.length + " cases > ");
+        for(int i = 0; i < cases.length; i++){
+            // Lire les chiffres de l'usager directement dans cases à l'aide d'une boucle
+            cases[i] = cl.nextInt();
+        }
     }
  
     // TODO (25) : code + documentation(/**)
     public static void jouerPartie(Scanner cl, int[] tuiles, int[] cases) {
         // Seul tuiles ne doit pas être modifié
         // Déclarer la variable pos de type int
+        int pos;
         // Déclarer un tableau de type int nommé melange , sans l'initialiser
+        int[] melange;
         // Initialiser un tableau nommé positions ayant la même taille que le tableau cases
+        int[] positions = new int[cases.length];
         // POUR i ALLANT DE 0 À taille du tableau cases - 1 FAIRE
-        //     positions[i] <- i + 1
-        //     cases[i] <- -1
+        for(int i = 0; i <= cases.length - 1; i++){
+            //     positions[i] <- i + 1
+            positions[i] = i + 1;
+            //     cases[i] <- -1
+            cases[i] = -1;
         // FINPOUR
+        }
+        
         // melange <- melangeTuiles(tuiles)
+        melange = melangeTuiles(tuiles);
         // AFFICHER(genereChaine(positions, "   ", "   "))
+        System.out.println(genereChaine(positions, "   ", "   "));
         // POUR i ALLANT DE 0 À taille du tableau cases - 1 FAIRE
-        //     AFFICHER(genereChaine(cases, " - ", " - ", -1, "__"), " ~~~ ", melange[i], "? ")
-        // Vous devez afficher melange[i] sur deux colonnes en utilisant String.formatted()
-        //     LIRE(pos)
-        //     pos <- pos - 1
-        //     TANTQUE (pos < 0 || pos >= cases.length || cases[pos] != -1) FAIRE
-        //         AFFICHER("Cette position est invalide, choisissez-en une autre > ")
-        //         LIRE(pos)
-        //         pos <- pos - 1
-        //     FINTANTQUE
-        //     cases[pos] <- melange[i]
-        // FINPOUR
+        for(int i = 0; i <= cases.length - 1; i++){
+            //     AFFICHER(genereChaine(cases, " - ", " - ", -1, "__"), " ~~~ ", melange[i], "? ")
+            System.out.print(genereChaine(cases, " - ", " - ", -1, "__") + " ~~~ " + String.format("%2d", melange[i]) + "? ");
+            // Vous devez afficher melange[i] sur deux colonnes en utilisant String.formatted()
+            //     LIRE(pos)
+            pos = cl.nextInt();
+            //     pos <- pos - 1
+            pos -= 1;
+            //     TANTQUE (pos < 0 || pos >= cases.length || cases[pos] != -1) FAIRE
+            while(pos < 0 || pos >= cases.length || cases[pos] != -1){
+                //         AFFICHER("Cette position est invalide, choisissez-en une autre > ")
+                System.out.print("Cette position est invalide, choisissez-en une autre > ");
+                //         LIRE(pos)
+                pos = cl.nextInt();
+                //         pos <- pos - 1
+                pos -= 1;
+            //     FINTANTQUE
+            }
+            //     cases[pos] <- melange[i]
+            cases[pos] = melange[i];
+        //  FINPOUR
+        }
         // pos <- trouve(cases, 0)
+        pos = trouve(cases, 0);
         // SI (pos != -1) ALORS
-        //     AFFICHER(genereChaine(cases, " - ", " - ", 0, "**"))
-        //     AFFICHER("Quelle valeur doit remplacer le JOKER? ")
-        //     LIRE(cases[pos])
+        if(pos != -1){
+            //     AFFICHER("Il reste des cases à remplir.  Veuillez entrer une valeur pour la case ", pos + 1, " : ")
+            System.out.print("Il reste des cases à remplir.  Veuillez entrer une valeur pour la case " + (pos + 1) + " : ");
+            //     LIRE(cases[pos])
+            cases[pos] = cl.nextInt();
+            //     AFFICHER(genereChaine(cases, " - ", " - ", 0, "**"))
+            System.out.println(genereChaine(cases, " - ", " - ", 0, "**"));
+            //     AFFICHER("Quelle valeur doit remplacer le JOKER? ")
+            System.out.print("Quelle valeur doit remplacer le JOKER? ");
+            //     LIRE(cases[pos])
+            cases[pos] = cl.nextInt();
         // FINSI
+        }
     }
  
     // TODO (10) : code + documentation(/**)
     public static int[] melangeTuiles(int[] tuiles) {
+        int pos; 
+        int[] posPrec = new int[tuiles.length];
         // tuiles ne doit pas être modifié
         // Aucun affichage n'est réalisé par cette fonction
+        int[] tuileClone = tuiles.clone();
+        
+        for(int i = 0; i < tuileClone.length - 1; ++i){
+            pos = Outils.Aleatoire.nextInt(0, tuileClone.length - 1);
+            for(int j = 0; j <= i; j++){
+                if(posPrec[j] == pos){
+                    while(posPrec[j] == pos){
+                        pos = Outils.Aleatoire.nextInt(0, tuileClone.length - 1);
+                    }
+                }
+            }
+            tuileClone[i] = tuiles[pos];
+            posPrec[i] = pos;
+        }
+            //pos = Outils.Aleatoire.nextInt(i, tuileClone.length - 1);
+            //tuileClone[i] = tuileClone[pos];
+            //posPrec = pos;
         // Lire la documentation de l'énoncé et utiliser Outils.Aleatoire
         // Indice : Créer un nouveau tableau de tuiles ( clone() ) qui sera mélangé
-        return new int[0]; // Retourne un tableau de tuiles mélangées
+        
+        return tuileClone; // Retourne un tableau de tuiles mélangées
     }
+    
  
     // TODO (6) : code + documentation(/**)
     public static int somme(int[] vecteur) {
@@ -289,10 +382,19 @@ public class Tp04 {
  
     // TODO (9) : code + documentation(/**)
     public static int trouve(int[] vecteur, int valeur) {
+        int position = -1;
         // vecteur ne doit pas être modifié
+        for(int i = 0; i < vecteur.length; i++){
+            if(vecteur[i] == valeur){
+                position = i;
+            }
+            else{
+                position = -1;
+            }
+        }
         // Aucun affichage n'est réalisé par cette fonction
         // Indice : Notes de cours
-        return Integer.MIN_VALUE; // Retourne une position dans le tableau
+        return position; // Retourne une position dans le tableau
     }
  
     /**
