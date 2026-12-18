@@ -210,16 +210,33 @@ public class Tp04 {
                     // Appeler determineScores() et récupérer le tableau des scores
                     determineScores(tableauCases, points);
                     // Appeler somme() pour obtenir le score total
-                    somme(tableauCases);
+                    //somme(tableauCases);
                     // Appeler maximum() pour avoir la position du score maximal pour une suite
                     maximum(tableauCases);
                     // Afficher le résultat de la partie
-                    System.out.println("Score total : " + somme(tableauCases));
+                    System.out.print(String.format("%d", somme(determineScores(tableauCases, points))));
+                    for(int i = 0; i < tableauCases.length; i++){
+                        System.out.print(determineScores(tableauCases, points)[i]);
+                    }
+                            
+                    //for(int i = 0; i < tableauCases.length; i++){
+                        //System.out.print(tableauCases[i]);
+                        //if(tableauCases[i] < tuilePrecedent){
+                            //System.out.print(" / ");
+                            //casesMax = tableauCases[i];
+                        ////else if (tableauCases[i] >= tuilePrecedent){
+                           // System.out.print(" - ");
+                        //}
+                        //tuilePrecedent = tableauCases[i];
+                    //}
+                    System.out.println();
+                    System.out.print(" Total de la partie = " + somme(tableauCases));
                     // Mise à jour du score record si le joueur a battu son record précédent
                     break;
                 // Autre choix : Afficher CHOIX INVALIDE
                 default:
                     System.out.println("CHOIX INVALIDE");
+                    break;
             }
         }while(reponse != "Q");// Tant que le joueur ne choisit pas de quitter
         // Afficher le pointage record et saluer le joueur
@@ -246,7 +263,7 @@ public class Tp04 {
     public static int[] genereTuiles(boolean classique) {
         int[] tableau = new int[]{};
         // Aucun affichage n'est réalisé par cette fonction
-        int[] tableauC = {0,1,2,3,4,5,6,7,8,9,10};
+        int[] tableauC = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,11,12,13,14,15,16,17,18,19};
         int[] tableauD = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40};
         // Créer un tableau de taille quarante pour enregistrer les tuiles
         // On initialise le tableau des tuiles selon la distribution désirée
@@ -335,24 +352,16 @@ public class Tp04 {
     }
  
     // TODO (10) : code + documentation(/**)
+    //
     public static int[] melangeTuiles(int[] tuiles) {
         int pos; 
-        int[] posPrec = new int[tuiles.length];
-        // tuiles ne doit pas être modifié
-        // Aucun affichage n'est réalisé par cette fonction
         int[] tuileClone = tuiles.clone();
         
-        for(int i = 0; i < tuileClone.length - 1; ++i){
-            pos = Outils.Aleatoire.nextInt(0, tuileClone.length - 1);
-            for(int j = 0; j <= i; j++){
-                if(posPrec[j] == pos){
-                    while(posPrec[j] == pos){
-                        pos = Outils.Aleatoire.nextInt(0, tuileClone.length - 1);
-                    }
-                }
-            }
-            tuileClone[i] = tuiles[pos];
-            posPrec[i] = pos;
+        for(int i = tuileClone.length - 1; i > 0 ; i--){
+            pos = Outils.Aleatoire.nextInt(0, i + 1);
+            int temp = tuileClone[i];
+            tuileClone[i] = tuileClone[pos];
+            tuileClone[pos] = temp;
         }
             //pos = Outils.Aleatoire.nextInt(i, tuileClone.length - 1);
             //tuileClone[i] = tuileClone[pos];
@@ -366,30 +375,40 @@ public class Tp04 {
  
     // TODO (6) : code + documentation(/**)
     public static int somme(int[] vecteur) {
+        int caseSomme = 0;
+
+        for(int i = 0; i < vecteur.length; i++){
+            caseSomme += vecteur[i];
+            
+        }
         // vecteur ne doit pas être modifié
         // Aucun affichage n'est réalisé par cette fonction
         // Indice : Notes de cours
-        return Integer.MIN_VALUE; // Retourne la somme des éléments
+        return caseSomme; // Retourne la somme des éléments
     }
  
     // TODO (8) : code + documentation(/**)
     public static int maximum(int[] vecteur) {
         // vecteur ne doit pas être modifié
+        int caseMax = 0;
+
+        for(int i = 0; i < vecteur.length; i++){
+            if(vecteur[i] > caseMax){
+                caseMax = vecteur[i];
+            }
+        }
         // Aucun affichage n'est réalisé par cette fonction
         // Indice : Notes de cours
-        return Integer.MIN_VALUE; // Retourne une position dans le tableau
+        return caseMax; // Retourne une position dans le tableau
     }
  
     // TODO (9) : code + documentation(/**)
     public static int trouve(int[] vecteur, int valeur) {
         int position = -1;
-        // vecteur ne doit pas être modifié
         for(int i = 0; i < vecteur.length; i++){
             if(vecteur[i] == valeur){
                 position = i;
-            }
-            else{
-                position = -1;
+                break;
             }
         }
         // Aucun affichage n'est réalisé par cette fonction
