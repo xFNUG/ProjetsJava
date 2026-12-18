@@ -133,8 +133,8 @@ public class Tp04 {
     @Test void test85() { assertEquals(-1, trouve(new int[] {}, 7)); }
  
  
-    public static void main(String[] args) {
-        // TODO (60) : code
+    public static void main(String[] args) {        // Je ne comprend pas pourquoi parfois certaines options peuvent causer "[BCDEIJQS] > CHOIX INVALIDE" une fois que le menu réapparait après avoir choisi une option, par exemple J. Je n'ai pas réussi à trouver la cause
+        // TODO (60) : code                             Aussi je n'arrive pas à aligner les scores avec les cases. J'ai mis un commentaire un peu plus loin là ou l'affichage se fait.
         //Outils.Aleatoire.setSeed(9531);
         int nombreCases = 9; // Nombre de cases à remplir par partie, maximum 20
         boolean jeuClassique = true; 
@@ -144,8 +144,8 @@ public class Tp04 {
         // de base inscrits sur la feuille de pointage disponible dans l'énoncé
         int[] points = {0,1,3,5,7,9,11,15,20,25,30,35,40,50,60,70,85,100,150,300};
         // Déclarer un tableau de tuiles et l'initialiser en appelant genereTuiles()
-        int[] tuileTableau;
-        tuileTableau = genereTuiles(jeuClassique);
+        int[] tuiles;
+        tuiles = genereTuiles(jeuClassique);
         // Déclarer et initialiser un tableau de taille nombreCases pour les cases
         int[] tableauCases;
         tableauCases = new int[nombreCases];
@@ -153,6 +153,7 @@ public class Tp04 {
         int[] score;
         // Déclarer d'autres variables, si nécessaire
         String reponse;
+        int maxScore = 0;
  
         // Répéter
         do{
@@ -175,7 +176,7 @@ public class Tp04 {
             System.out.println("Calcul du (S)core obtenu");
             System.out.println("(Q)uitter");
             System.out.print("[BCDEIJQS] > ");
-            reponse = cl.nextLine().toUpperCase();
+            reponse = cl.next().toUpperCase();
             // Selon son choix
             switch(reponse){ 
                 // B ou E : appeler ajustePoints()
@@ -184,11 +185,11 @@ public class Tp04 {
                     break;
                 // C ou D : appeler genereTuiles()
                 case "C":
-                    genereTuiles(jeuClassique = true);
+                    tuiles = genereTuiles(jeuClassique = true);
                     break;
                 // C ou D : appeler genereTuiles()
                 case "D":
-                    genereTuiles(jeuClassique = false);
+                    tuiles = genereTuiles(jeuClassique = false);
                     break;
                 // B ou E : appeler ajustePoints()
                 case "E":
@@ -200,49 +201,66 @@ public class Tp04 {
                     break;
                 // J : appeler jouerPartie()
                 case "J":
-                    jouerPartie(cl, tuileTableau, tableauCases);
+                    jouerPartie(cl, tuiles, tableauCases);
                     break;
                 // Q : quitte le programme
                 case "Q":
+                    System.out.println("Votre record est " + maxScore);
+                    System.out.println("Bonne journée");
                     break;
                 // S : Calcul du score
                 case "S":
+                    int prec = 0;
                     // Appeler determineScores() et récupérer le tableau des scores
-                    determineScores(tableauCases, points);
+                    //determineScores(tableauCases, points);
                     // Appeler somme() pour obtenir le score total
                     //somme(tableauCases);
                     // Appeler maximum() pour avoir la position du score maximal pour une suite
-                    maximum(tableauCases);
+                    //maximum(tableauCases);
                     // Afficher le résultat de la partie
-                    System.out.print(String.format("%d", somme(determineScores(tableauCases, points))));
                     for(int i = 0; i < tableauCases.length; i++){
-                        System.out.print(determineScores(tableauCases, points)[i]);
+                        if(tableauCases[i] < prec){
+                            System.out.print(" / ");
+                        }
+                            else if (tableauCases[i] >= prec){
+                            System.out.print(" - ");
+                        }
+                        System.out.print(tableauCases[i] + " ");
+                        prec = tableauCases[i];
                     }
-                            
-                    //for(int i = 0; i < tableauCases.length; i++){
-                        //System.out.print(tableauCases[i]);
-                        //if(tableauCases[i] < tuilePrecedent){
-                            //System.out.print(" / ");
-                            //casesMax = tableauCases[i];
-                        ////else if (tableauCases[i] >= tuilePrecedent){
-                           // System.out.print(" - ");
-                        //}
-                        //tuilePrecedent = tableauCases[i];
-                    //}
+
                     System.out.println();
-                    System.out.print(" Total de la partie = " + somme(tableauCases));
+                    for(int i = 0; i < tableauCases.length; i++){
+                        if(determineScores(tableauCases, points)[i] == 0){
+                            System.out.print(" ");
+                        }
+                        else{
+                            System.out.print(" " + determineScores(tableauCases, points)[i] + " "); // je n'arrive pas à afficher les scores correctement, comment on aligne les scores avec les cases?  
+                        }
+                    }
+                    System.out.println();
+                    System.out.println("Total de la partie = " + somme(determineScores(tableauCases, points)) + " (" + maximum(determineScores(tableauCases, points)) + ")");
                     // Mise à jour du score record si le joueur a battu son record précédent
+                    if(somme(determineScores(tableauCases, points)) > maxScore){
+                        maxScore = somme(determineScores(tableauCases, points));
+                        System.out.println("Bravo, vous avez battu votre record! Nouveau score à battre : " + maxScore);
+                    }
                     break;
                 // Autre choix : Afficher CHOIX INVALIDE
                 default:
                     System.out.println("CHOIX INVALIDE");
                     break;
             }
-        }while(reponse != "Q");// Tant que le joueur ne choisit pas de quitter
+        }while(reponse.equals("Q") == false);// Tant que le joueur ne choisit pas de quitter
         // Afficher le pointage record et saluer le joueur
     }
  
     // TODO (9) : code + documentation(/**)
+    /**
+     * Ajuste les points selon le type de pointage choisi par l'usager.
+     * @param points prend en paramètre le tableau des points à ajuster
+     * @param base indique si le pointage est classique (true) ou différent (false)
+     */
     public static void ajustePoints(int[] points, boolean base) {
         // Aucun affichage n'est réalisé par cette procédure
         if(base){
@@ -260,6 +278,11 @@ public class Tp04 {
     }
  
     // TODO (15) : code + documentation(/**)
+    /**
+     * Génère un tableau de tuiles selon le type de jeu choisi (classique ou différent) par l'usager.
+     * @param classique indique si le jeu est classique (true) ou différent (false)
+     * @return Tableau contenant les tuiles selon le type de jeu choisi
+     */
     public static int[] genereTuiles(boolean classique) {
         int[] tableau = new int[]{};
         // Aucun affichage n'est réalisé par cette fonction
@@ -279,6 +302,11 @@ public class Tp04 {
     }
  
     // TODO (4) : code + documentation(/**)
+    /**
+     * Permet à l'usager d'inscrire les valeurs des cases dans le tableau cases.
+     * @param cl Scanner pour lire les entrées de l'usager
+     * @param cases Tableau dans laquelle les valeurs des cases seront inscrites par l'usager
+     */
     public static void inscrireCases(Scanner cl, int[] cases) {
         // Afficher la question. Utiliser la taille du tableau au lieu d'un chiffre statique
         System.out.println("Inscrivez les valeurs des " + cases.length + " cases > ");
@@ -289,6 +317,12 @@ public class Tp04 {
     }
  
     // TODO (25) : code + documentation(/**)
+    /**
+     * Méthode qui permet à l'usager de jouer une partie en inscrivant les tuiles à l'intérieur des cases.
+     * @param cl Scanner pour lire les entrées de l'usager
+     * @param tuiles Tableau contenant les tuiles à jouer
+     * @param cases Tableau dans laquelle les valeurs des cases seront inscrites par l'usager
+     */
     public static void jouerPartie(Scanner cl, int[] tuiles, int[] cases) {
         // Seul tuiles ne doit pas être modifié
         // Déclarer la variable pos de type int
@@ -352,7 +386,11 @@ public class Tp04 {
     }
  
     // TODO (10) : code + documentation(/**)
-    //
+    /**
+     * Méthode qui permet de mélanger un tableau de tuiles.
+     * @param tuiles Tableau de tuiles à mélanger
+     * @return Tableau de tuiles mélangées
+     */
     public static int[] melangeTuiles(int[] tuiles) {
         int pos; 
         int[] tuileClone = tuiles.clone();
@@ -374,6 +412,11 @@ public class Tp04 {
     
  
     // TODO (6) : code + documentation(/**)
+    /**
+     * Méthode qui permet de calculer la somme des éléments d'un tableau vecteur[].
+     * @param vecteur Tableau pour lequel on veut calculer la somme des éléments
+     * @return La somme des éléments du tableau retourné
+     */
     public static int somme(int[] vecteur) {
         int caseSomme = 0;
 
@@ -388,6 +431,11 @@ public class Tp04 {
     }
  
     // TODO (8) : code + documentation(/**)
+    /**
+     * Méthode qui permet de trouver la valeur maximale d'un tableau vecteur[].
+     * @param vecteur Tableau pour lequel on veut trouver la valeur maximale
+     * @return La valeur maximale du tableau retourné
+     */
     public static int maximum(int[] vecteur) {
         // vecteur ne doit pas être modifié
         int caseMax = 0;
@@ -403,6 +451,12 @@ public class Tp04 {
     }
  
     // TODO (9) : code + documentation(/**)
+    /**
+     * Méthode qui permet de trouver la position d'une valeur dans un tableau vecteur[].
+     * @param vecteur Tableau dans lequel on veut trouver la position de la valeur
+     * @param valeur Valeur pour laquelle on veut trouver la position
+     * @return La position de la valeur dans le tableau, ou -1 si elle n'est pas trouvée
+     */
     public static int trouve(int[] vecteur, int valeur) {
         int position = -1;
         for(int i = 0; i < vecteur.length; i++){
