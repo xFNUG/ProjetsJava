@@ -57,4 +57,28 @@ public class Entity {
         
         return new int[0];
     }
+
+    public int calculHP(int choix, int currentHP, String creatureType){
+        
+        
+        int damage = 10;
+        int heal = 5;
+
+
+        // Calcul des dégats
+        if (choix == 1) {
+            //this.getCreatureType();
+            this.setHp(-damage);
+        }
+
+
+        // calcul des soins
+        else if (choix == 2) {
+            //this.getCreatureType();
+            this.setHp(-damage);
+        }
+
+        IO.print("Le "+ creatureType + " a "+currentHP+" HP");
+        return currentHP;
+    }
 }
