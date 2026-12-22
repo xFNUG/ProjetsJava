@@ -7,7 +7,6 @@ public class NPC extends Entity{
 
 public void difficultyModifier(char diff, String creatureType){
         int hp;
-        Entity ent = new Entity();
 
         if(diff == 'F' || diff == 'f'){
             if(creatureType == "Goblin"){
