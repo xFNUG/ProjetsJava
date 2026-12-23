@@ -1,15 +1,22 @@
 package herouxax.pratique.polymorphism.jeu.dnd.personnages.entities.characters;
 
+import herouxax.pratique.polymorphism.jeu.dnd.personnages.entities.Entity;
 import herouxax.pratique.polymorphism.jeu.dnd.personnages.entities.NPC;
 
 public class Orc extends NPC {
 
-    public void initialise(char diff) {
+    public Orc(int level){
+        setLevel(level);
+        setHp(16); // ajouter une fonctionnalité qui change la santé selon la difficulté ET le level
+        setCreatureType("Orc");
+        setCharacterDescription("L'orc frappe fort ");
+    }
 
-        this.setHp(16);
-        this.setCreatureType("Orc");
-        this.difficultyModifier(diff, this.getCreatureType());
-        IO.println("ORC INITIALISÉ");
-        IO.println("Enemy Type : " + getCreatureType() + " Current HP : " + getHp());
+    public void initialise(char diff) {
+        difficultyModifier(diff, getCreatureType());
+    }
+
+    public void attack(Entity target) {
+        
     }
 }

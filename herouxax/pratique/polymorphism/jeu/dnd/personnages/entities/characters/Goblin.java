@@ -1,15 +1,22 @@
 package herouxax.pratique.polymorphism.jeu.dnd.personnages.entities.characters;
 
+import herouxax.pratique.polymorphism.jeu.dnd.personnages.entities.Entity;
 import herouxax.pratique.polymorphism.jeu.dnd.personnages.entities.NPC;
 
 public class Goblin extends NPC {
 
+    public Goblin(int level){
+        setLevel(level);
+        setHp(8); // ajouter une fonctionnalité qui change la santé selon la difficulté ET le level
+        setCreatureType("Goblin");
+        setCharacterDescription("Le goblin est rapide et agile");
+    }
+    
     public void initialise(char diff) {
-        //NPC npc = new NPC();
-        this.setHp(8);
-        this.setCreatureType("Goblin");
-        this.difficultyModifier(diff, this.getCreatureType());
-        IO.println("GOBLIN INITIALISÉ");
-        IO.println("Enemy Type : " + this.getCreatureType() + " Current HP : " + this.getHp());
+        difficultyModifier(diff, getCreatureType());
+    }
+    
+    public void attack(Entity target) {
+        
     }
 }
