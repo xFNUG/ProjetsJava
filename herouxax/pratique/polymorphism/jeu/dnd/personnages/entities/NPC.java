@@ -1,58 +1,30 @@
 package herouxax.pratique.polymorphism.jeu.dnd.personnages.entities;
 
-public class NPC extends Entity{
+public class NPC extends Entity {
     public static final float MEDIUM_MOD = 1.15f;
     public static final float HARD_MOD = 1.33f;
-    
 
-public void difficultyModifier(char diff, String creatureType){
-        int hp;
-
-        if(diff == 'F' || diff == 'f'){
-            if(creatureType == "Goblin"){
-                hp = this.getHp();
-                this.setHp(hp);
-                //this.hp = hp;
-                IO.println("TEST");
-            }
-            else if(creatureType == "Orc"){
-                hp = this.getHp();
-                this.setHp(hp);
-                //this.hp = hp;
-            }
+    public void difficultyModifier(char diff, String creatureType) { // SIMPLIFIER LE MODIFICATEUR, LE MODIFICATEUR EST
+                                                                     // PAREIL PEUT IMPORTE LA RACE DE LA CREATURE
+        if (diff == 'F' || diff == 'f') {
+            setHp(getHp());
+            IO.println("TEST");
+        } else if (diff == 'M' || diff == 'm') {
+            setHp(getHp() * MEDIUM_MOD);
+        } else if (diff == 'D' || diff == 'd') {
+            setHp(getHp() * HARD_MOD);
+            IO.println("TEST");
         }
-        else if(diff == 'M' || diff == 'm'){
-            if(creatureType == "Goblin"){
-                hp = this.getHp();
-                hp *= MEDIUM_MOD;
+        IO.println(getCreatureType() + " INITIALISÉ");
+        IO.println("Enemy Type : " + getCreatureType() + " Current HP : " + (int) getHp()); // CASTING EXPLICITE
+                                                                                            // TEMPORAIRE, CHANGER ASAP
+                                                                                            // POUR NE PAS AVOIR
+                                                                                            // D'ERREURS DE
+                                                                                            // CORRESPONDANCE
+    }
 
-                this.setHp(hp);
-                //this.hp = hp;
-            }
-            else if(creatureType == "Orc"){
-                hp = this.getHp();
-                hp *= MEDIUM_MOD;
+    @Override
+    public void attack(Entity target) {
 
-                this.setHp(hp);
-                //this.hp = hp;
-            }
-        }
-        else if(diff == 'D' || diff == 'd'){
-            if(creatureType == "Goblin"){
-                hp = this.getHp();
-                hp *= HARD_MOD;
-                IO.println("TEST");
-
-                this.setHp(hp);
-                //this.hp = hp;
-            }
-            else if(creatureType == "Orc"){
-                hp = this.getHp();
-                hp *= HARD_MOD;
-
-                this.setHp(hp);
-                //this.hp = hp;
-            }
-        }
     }
 }
